@@ -1,0 +1,3 @@
+[build]
+  publish = "dist"
+  command = '''mkdir -p dist && curl -fSL -o /tmp/portfolio.zip https://github.com/maijinhui2018/Portfolio/releases/download/v1.0/default.zip && python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/portfolio.zip'); [z.extract(n,'dist') for n in z.namelist() if n.startswith('media/')]" && cp -f index.html dist/index.html && rm -f /tmp/portfolio.zip'''
